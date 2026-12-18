@@ -1,0 +1,32 @@
+name: Build 3pf Windows EXE
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Скачиваем код репозитория
+        uses: actions/checkout@v4
+
+      - name: Устанавливаем Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Устанавливаем PyInstaller
+        run: pip install pyinstaller
+
+      - name: Собираем 3pf.exe
+        run: pyinstaller --noconfirm --onefile --windowed --name "3pf" 3pf.py
+
+      - name: Загружаем готовый 3pf.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: 3pf-windows-exe
+          path: dist/3pf.exe
+          
